@@ -386,8 +386,8 @@ li > p > a[id^="VUID-"].link:hover { color: black; }
 <h1>OpenXR&#8482;  Loader - Design and Operation</h1>
 <div class="details">
 <span id="author" class="author">Copyright (c) 2017-2026 The Khronos Group Inc.</span><br>
-<span id="revnumber">version 1.1.65</span>
-<br><span id="revremark">from git ref release-1.1.65</span>
+<span id="revnumber">version 1.1.67</span>
+<br><span id="revremark">from git ref release-1.1.67</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -1396,7 +1396,7 @@ Then it <strong class="purple">must</strong> enable the extension in <code>xrCre
 <div class="paragraph">
 <p>If an application fails to determine whether an extension is available, and
 calls <code>xrCreateInstance</code> with that extension name in the list, the
-<code>xrCreateInstance</code> call will fail if it&#8217;s not supported.</p>
+<code>xrCreateInstance</code> call will fail if it is not supported.</p>
 </div>
 <div class="paragraph">
 <p>When calling <code>xrEnumerateInstanceExtensionProperties</code> with NULL passed in
@@ -1994,20 +1994,16 @@ openxr/__major_ver__/api_layers/explicit.d</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>+
-+In an Android Gradle project, these files are typically packaged from
-+<code>src/main/assets/openxr/<em>major_ver</em>/api_layers/</code>.</p>
-</div>
-<div class="paragraph">
-<p>+</p>
+<p>In an Android Gradle project, these files are typically packaged from
+<code>src/main/assets/openxr/<em>major_ver</em>/api_layers/</code>.</p>
 </div>
 <div class="paragraph">
 <p>Where <code><em>major_ver</em></code> is the integer number for the OpenXR API&#8217;s major
 version the API layers are associated with.</p>
 </div>
 <div class="paragraph">
-<p>The following example shows the paths used when inspecting an APK as a
-ZIP for OpenXR 1.x application API layers.</p>
+<p>The following example shows the paths used when inspecting an APK as a ZIP
+for OpenXR 1.x application API layers.</p>
 </div>
 <div class="exampleblock">
 <div class="title">Example 7. OpenXR 1.x Android APK ZIP Paths</div>
@@ -2020,16 +2016,27 @@ assets/openxr/1/api_layers/explicit.d/*.json</pre>
 </div>
 </div>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="title">Note</div>
 <div class="paragraph">
 <p>The loader accesses these using the Android AssetManager classes.
 For APK asset discovery to work, an Android application must initialize the
 loader by calling <code>xrInitializeLoaderKHR</code> with an
 <code>XrLoaderInitInfoAndroidKHR</code> before attempting to enumerate or create OpenXR
-instances. This initialization provides the Android context needed to access
-the application&#8217;s assets and native library directory.</p>
+instances.
+This initialization provides the Android context needed to access the
+application&#8217;s assets and native library directory.</p>
 </div>
-<div class="exampleblock">
-<div class="content">
+</td>
+</tr>
+</table>
+</div>
 <div class="paragraph">
 <p>The loader also looks for system installed API layers in a similar process
 as is used for active runtime discovery.
@@ -2037,9 +2044,8 @@ The following system directories are searched for
 <a href="#api-layer-manifest-file-format">Manifest files</a> in the following priority
 order for implicit and explicit API layers:</p>
 </div>
-<div class="paragraph">
-<p>===== Implicit API Layers</p>
-</div>
+<div class="sect4">
+<h5 id="_implicit_api_layers">Implicit API Layers</h5>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
@@ -2059,9 +2065,9 @@ order for implicit and explicit API layers:</p>
 </li>
 </ol>
 </div>
-<div class="paragraph">
-<p>===== Explicit API Layers</p>
 </div>
+<div class="sect4">
+<h5 id="_explicit_api_layers">Explicit API Layers</h5>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
@@ -2081,15 +2087,27 @@ order for implicit and explicit API layers:</p>
 </li>
 </ol>
 </div>
-</div>
-</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="title">Note</div>
 <div class="paragraph">
 <p>The directories above define where the loader searches for system installed
-API layer manifest files. They do not define where an API layer shared
-library must be installed, nor whether an application process is permitted to
-load that library. On Android, shared library loading can also be affected by
-linker namespace policy, public library allowlists, filesystem permissions,
-and SELinux policy, which are device-image specific.</p>
+API layer manifest files.
+They do not define where an API layer shared library must be installed, nor
+whether an application process is permitted to load that library.
+On Android, shared library loading can also be affected by linker namespace
+policy, public library allowlists, filesystem permissions, and SELinux
+policy, which are device-image specific.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
 </div>
 </div>
 <div class="sect3">
@@ -2097,7 +2115,7 @@ and SELinux policy, which are device-image specific.</p>
 <div class="paragraph">
 <p>On Windows, Linux and Android, the loader uses manifest files to discover
 API layers.
-The loader doesn&#8217;t load the API layer libraries (e.g. DLL or .so files) for
+The loader does not load the API layer libraries (e.g. DLL or .so files) for
 each of the enabled API layers except during <code>xrCreateInstance</code> when it sets
 up the call chain.
 This is to reduce the likelihood of loading a malicious API layer into
@@ -2553,7 +2571,7 @@ contents of the instance extensions it supports.</p>
 <p>It is an explicit API layer, it <strong class="purple">must</strong> not fill in any data.</p>
 </li>
 <li>
-<p>It is an implicit API layer, it <strong class="purple">must</strong> add it&#8217;s own instance extension
+<p>It is an implicit API layer, it <strong class="purple">must</strong> add its own instance extension
 contents to the list of extensions.</p>
 </li>
 </ul>
@@ -2620,7 +2638,7 @@ name and command addresses.</p>
 <ol class="lowerroman" type="i">
 <li>
 <p>If this is the first API layer (the one closest to the runtime) we want
-it to enter the loader again when we&#8217;re done.
+it to enter the loader again when we are done.
 So, the loader sets the following:</p>
 <div class="olist upperalpha">
 <ol class="upperalpha" type="A">
@@ -2676,10 +2694,10 @@ passing in the pointer to the created <code>XrApiLayerCreateInfo</code></p>
 <p>The API layer receives the information in its <code>xrCreateApiLayerInstance</code> command.</p>
 </li>
 <li>
-<p>The API layer copies the <code>XrApiLayerCreateInfo</code> structure into it&#8217;s own structure.</p>
+<p>The API layer copies the <code>XrApiLayerCreateInfo</code> structure into its own structure.</p>
 </li>
 <li>
-<p>The API layer then updates it&#8217;s version of the <code>XrApiLayerCreateInfo</code> structure
+<p>The API layer then updates its version of the <code>XrApiLayerCreateInfo</code> structure
 setting <code>nextInfo</code> to point to the <code>XrApiLayerNextInfo</code> for the
 next API layer (i.e. <code>XrApiLayerCreateInfo&#8594;nextInfo =
 XrApiLayerCreateInfo&#8594;nextInfo&#8594;next;</code>).</p>
@@ -3286,7 +3304,7 @@ want to enumerate all installed runtimes.</p>
 <li>
 <p>A non-zero value may be used if the runtime wants to disable itself from
 enumeration (for example, if hardware configuration, or first time setup
-hasn&#8217;t been run by the user yet).</p>
+has not been run by the user yet).</p>
 </li>
 </ul>
 </div>
@@ -3880,8 +3898,9 @@ often using your computer&#8217;s software update mechanism.</p>
 <code>common_config.h</code>.</p>
 </div>
 <div class="paragraph">
-<p>If you aren&#8217;t using the supplied CMake build system, you will need to either
-generate the header yourself (preferred), or supply equivalent definitions:</p>
+<p>If you are not using the supplied CMake build system, you will need to
+either generate the header yourself (preferred), or supply equivalent
+definitions:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -4054,8 +4073,8 @@ JSON manifest files or finding dynamic library files, the C++17
 <code>&lt;filesystem&gt;</code> library is used.</p>
 </div>
 <div class="paragraph">
-<p>Direct use of it is confined to <code>filesystem_utils.cpp</code>, which wraps it in the
-<code>FileSysUtils*</code> functions declared in <code>filesystem_utils.hpp</code>.
+<p>Direct use of it is confined to <code>filesystem_utils.cpp</code>, which wraps it in
+the <code>FileSysUtils*</code> functions declared in <code>filesystem_utils.hpp</code>.
 Code elsewhere in the loader <strong class="purple">should</strong> call those functions rather than using
 <code>std::filesystem</code> directly.</p>
 </div>
@@ -4822,7 +4841,7 @@ related to the log message.</p>
 </ul>
 </div>
 <div class="paragraph">
-<p>It&#8217;s important to note that these static methods also take care of grabbing
+<p>It is important to note that these static methods also take care of grabbing
 the <code>LoaderLogger</code>::<code>GetInstance</code>() and making the appropriate call to
 <code>LoaderLogger</code>::<code>LogMessage</code>().</p>
 </div>
@@ -5310,7 +5329,7 @@ function pointer is desired.</p>
 <p>If the function succeeds, the returned value will be a valid function
 pointer address.
 If the function fails, it will return NULL.
-A NULL return value could imply that the function simply isn&#8217;t exported by
+A NULL return value could imply that the function simply is not exported by
 the library, or that an error occurred during the platform call.
 To determine what might have happened, the loader will call the
 <code>LoaderPlatformLibraryGetProcAddrError</code> function:</p>
@@ -5519,8 +5538,8 @@ you wish to see logged by the loader to std::cerr.</p>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Notice that each level logs not only messages of it&#8217;s type, but also those
-of any levels above it.</p>
+<p>Notice that each level logs not only messages of its type, but also those of
+any levels above it.</p>
 </div>
 <div class="exampleblock">
 <div class="title">Example 22. Setting XR_LOADER_DEBUG</div>
@@ -5751,7 +5770,7 @@ discovery.</p>
 </div>
 <div id="footer" style="max-width: 100;">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

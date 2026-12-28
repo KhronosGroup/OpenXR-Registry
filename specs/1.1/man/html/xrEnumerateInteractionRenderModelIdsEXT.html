@@ -197,8 +197,8 @@ during calls to <a href="xrSyncActions.html">xrSyncActions</a>, and queues an
 <a href="XrEventDataInteractionRenderModelsChangedEXT.html">XrEventDataInteractionRenderModelsChangedEXT</a> event if it occurs.) That
 is, if an ID was previously enumerated with this function during the current
 session, but is no longer enumerated due to a change in interaction render
-models during an <a href="xrSyncActions.html">xrSyncActions</a> call, it is no longer valid to create a
-<a href="XrRenderModelEXT.html">XrRenderModelEXT</a> from that <a href="XrRenderModelIdEXT.html">XrRenderModelIdEXT</a>.</p>
+models during an <a href="xrSyncActions.html">xrSyncActions</a> call, it is no longer valid to create
+an <a href="XrRenderModelEXT.html">XrRenderModelEXT</a> from that <a href="XrRenderModelIdEXT.html">XrRenderModelIdEXT</a>.</p>
 </div>
 <div class="paragraph">
 <p>Existing <a href="XrRenderModelEXT.html">XrRenderModelEXT</a> handles already created from an ID that is
@@ -321,6 +321,9 @@ which enumerates subaction paths per model for the active action sets only.</p>
 <p><code>XR_ERROR_SESSION_NOT_RUNNING</code></p>
 </li>
 <li>
+<p><code>XR_ERROR_SIZE_INSUFFICIENT</code></p>
+</li>
+<li>
 <p><code>XR_ERROR_VALIDATION_FAILURE</code></p>
 </li>
 </ul>
@@ -368,7 +371,7 @@ International License</a>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

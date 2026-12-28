@@ -82,40 +82,43 @@ states of the plane detector.</p>
 <div class="sect1">
 <h2 id="_description">Description</h2>
 <div class="sectionbody">
-<div class="sidebarblock">
-<div class="content">
-<div class="title">Enumerant Descriptions</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>XR_PLANE_DETECTION_STATE_NONE_EXT</code> - The plane detector is not
-actively looking for planes; call <a href="xrBeginPlaneDetectionEXT.html">xrBeginPlaneDetectionEXT</a> to start
-detection.</p>
-</li>
-<li>
-<p><code>XR_PLANE_DETECTION_STATE_PENDING_EXT</code> - This plane detector is
-currently looking for planes but not yet ready with results; call
-<a href="xrGetPlaneDetectionsEXT.html">xrGetPlaneDetectionsEXT</a> again, or call
-<a href="xrBeginPlaneDetectionEXT.html">xrBeginPlaneDetectionEXT</a> to restart with new filter parameters.</p>
-</li>
-<li>
-<p><code>XR_PLANE_DETECTION_STATE_DONE_EXT</code> - This plane detector has finished
-and results <strong class="purple">may</strong> now be retrieved.
-The results are valid until <a href="xrBeginPlaneDetectionEXT.html">xrBeginPlaneDetectionEXT</a> or
-<a href="xrDestroyPlaneDetectorEXT.html">xrDestroyPlaneDetectorEXT</a> are called.</p>
-</li>
-<li>
-<p><code>XR_PLANE_DETECTION_STATE_ERROR_EXT</code> - An error occurred.
-The query <strong class="purple">may</strong> be tried again.</p>
-</li>
-<li>
-<p><code>XR_PLANE_DETECTION_STATE_FATAL_EXT</code> - An error occurred.
-The query <strong class="purple">must</strong> not be tried again.</p>
-</li>
-</ul>
+<div class="paragraph">
+<p>The enums have the following meanings:</p>
 </div>
-</div>
-</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Enum</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>XR_PLANE_DETECTION_STATE_NONE_EXT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The plane detector is not actively looking for planes; call <a href="xrBeginPlaneDetectionEXT.html">xrBeginPlaneDetectionEXT</a> to start detection.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>XR_PLANE_DETECTION_STATE_PENDING_EXT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This plane detector is currently looking for planes but not yet ready with results; call <a href="xrGetPlaneDetectionsEXT.html">xrGetPlaneDetectionsEXT</a> again, or call <a href="xrBeginPlaneDetectionEXT.html">xrBeginPlaneDetectionEXT</a> to restart with new filter parameters.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>XR_PLANE_DETECTION_STATE_DONE_EXT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This plane detector has finished and results <strong class="purple">may</strong> now be retrieved. The results are valid until <a href="xrBeginPlaneDetectionEXT.html">xrBeginPlaneDetectionEXT</a> or <a href="xrDestroyPlaneDetectorEXT.html">xrDestroyPlaneDetectorEXT</a> are called.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>XR_PLANE_DETECTION_STATE_ERROR_EXT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An error occurred. The query <strong class="purple">may</strong> be tried again.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>XR_PLANE_DETECTION_STATE_FATAL_EXT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An error occurred. The query <strong class="purple">must</strong> not be tried again.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="sect1">
@@ -154,7 +157,7 @@ International License</a>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

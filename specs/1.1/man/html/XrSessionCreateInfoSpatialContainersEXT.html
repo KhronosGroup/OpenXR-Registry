@@ -80,12 +80,12 @@ pre.rouge .w {
 <h2 id="_members">Members</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>When spatial container support is enabled, an <a href="XrSession.html">XrSession</a> behaves
-differently.
+<p>When spatial container support is enabled for a session, that
+<a href="XrSession.html">XrSession</a> behaves differently.
 This is because when using spatial containers the session no longer presents
 image content on the display(s), the spatial containers do so instead.
-Therefore, when this extension is enabled a session is effectively
-"headless".
+Therefore, when spatial container support is enabled for a session that
+session is effectively "headless".
 Unlike other headless extensions, apps <strong class="purple">can</strong> submit image data through the
 spatial containers.</p>
 </div>
@@ -228,8 +228,8 @@ session.</p>
 <td class="content">
 <div class="title">Note</div>
 <div class="paragraph">
-<p>When spatial containers are enabled, a session transitions between only two
-states: <code>XR_SESSION_STATE_IDLE</code> (running) and
+<p>When spatial containers are enabled for a session, that session transitions
+between only two states: <code>XR_SESSION_STATE_IDLE</code> (running) and
 <code>XR_SESSION_STATE_LOSS_PENDING</code> (not running).
 As a result, runtimes no longer return <code>XR_ERROR_SESSION_RUNNING</code> or
 <code>XR_ERROR_SESSION_NOT_RUNNING</code>.
@@ -300,7 +300,7 @@ International License</a>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

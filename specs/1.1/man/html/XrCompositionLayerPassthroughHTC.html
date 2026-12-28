@@ -150,10 +150,7 @@ If they are absent, the runtime <strong class="purple">must</strong> return erro
 <p><a id="VUID-XrCompositionLayerPassthroughHTC-next-next" href="#VUID-XrCompositionLayerPassthroughHTC-next-next"></a> <code>next</code> <strong class="purple">must</strong> be <code>NULL</code> or a valid pointer to the <a href="../../html/xrspec.html#valid-usage-for-structure-pointer-chains">next structure in a structure chain</a>. See also: <a href="XrPassthroughMeshTransformInfoHTC.html">XrPassthroughMeshTransformInfoHTC</a></p>
 </li>
 <li>
-<p><a id="VUID-XrCompositionLayerPassthroughHTC-layerFlags-parameter" href="#VUID-XrCompositionLayerPassthroughHTC-layerFlags-parameter"></a> <code>layerFlags</code> <strong class="purple">must</strong> be a valid combination of <a href="XrCompositionLayerFlagBits.html">XrCompositionLayerFlagBits</a> values</p>
-</li>
-<li>
-<p><a id="VUID-XrCompositionLayerPassthroughHTC-layerFlags-requiredbitmask" href="#VUID-XrCompositionLayerPassthroughHTC-layerFlags-requiredbitmask"></a> <code>layerFlags</code> <strong class="purple">must</strong> not be <code>0</code></p>
+<p><a id="VUID-XrCompositionLayerPassthroughHTC-layerFlags-parameter" href="#VUID-XrCompositionLayerPassthroughHTC-layerFlags-parameter"></a> <code>layerFlags</code> <strong class="purple">must</strong> be <code>0</code> or a valid combination of <a href="XrCompositionLayerFlagBits.html">XrCompositionLayerFlagBits</a> values</p>
 </li>
 <li>
 <p><a id="VUID-XrCompositionLayerPassthroughHTC-space-parameter" href="#VUID-XrCompositionLayerPassthroughHTC-space-parameter"></a> <code>space</code> <strong class="purple">must</strong> be a valid <a href="XrSpace.html">XrSpace</a> handle</p>
@@ -209,7 +206,7 @@ International License</a>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

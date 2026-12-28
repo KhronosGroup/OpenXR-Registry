@@ -116,7 +116,9 @@ each <a href="XrSpatialComponentTypeEXT.html">XrSpatialComponentTypeEXT</a> in
 <a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::<code>next</code> that does not
 correspond to any of the components listed in
 <a href="XrSpatialComponentDataQueryConditionEXT.html">XrSpatialComponentDataQueryConditionEXT</a>::<code>componentTypes</code>, the
-runtime <strong class="purple">must</strong> return <code>XR_ERROR_VALIDATION_FAILURE</code>.</p>
+runtime <strong class="purple">must</strong> return <code>XR_ERROR_VALIDATION_FAILURE</code>.
+The runtime <strong class="purple">must</strong> perform this check even if
+<a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::<code>entityIdCapacityInput</code> is 0.</p>
 </div>
 <div class="paragraph">
 <p>The application <strong class="purple">can</strong> choose to attach the list structures corresponding to
@@ -127,6 +129,23 @@ only wishes to know the ids and tracking state of the spatial entities that
 satisfy the <code>queryCondition</code>.
 The runtime <strong class="purple">must</strong> not treat the absence of list structures from the
 <a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::<code>next</code> chain as a failure.</p>
+</div>
+<div class="paragraph">
+<p>If <a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::<code>entityIdCapacityInput</code>
+or
+<a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::<code>entityStateCapacityInput</code>
+is 0, the runtime <strong class="purple">must</strong> ignore the element count and array of each attached
+list structure.
+Otherwise, the runtime <strong class="purple">must</strong> return <code>XR_ERROR_VALIDATION_FAILURE</code> if the
+array of an attached list structure is <code>NULL</code>.
+Otherwise, the runtime <strong class="purple">must</strong> return <code>XR_ERROR_SIZE_INSUFFICIENT</code> if the
+element count of an attached list structure is less than
+<a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::<code>entityIdCountOutput</code>.
+This count includes any entries set to <a href="XR_NULL_SPATIAL_ENTITY_ID_EXT.html">XR_NULL_SPATIAL_ENTITY_ID_EXT</a>.
+If the runtime returns either error, it <strong class="purple">must</strong> not write to
+<a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::<code>entityIds</code>,
+<a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::<code>entityStates</code>, or the array
+of any attached list structure.</p>
 </div>
 <div class="paragraph">
 <p>If <a href="XrEventDataReferenceSpaceChangePending.html">XrEventDataReferenceSpaceChangePending</a> is queued and
@@ -146,8 +165,9 @@ is 0, the runtime <strong class="purple">must</strong> populate <code>queryResul
 If additional query conditions are added to
 <a href="XrSpatialComponentDataQueryConditionEXT.html">XrSpatialComponentDataQueryConditionEXT</a>::<code>next</code>, the runtime <strong class="purple">must</strong>
 treat those as an "AND" with the component types availability i.e. the
-runtime <strong class="purple">must</strong> populate <a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::entityIds
-only with entities that satisfy all of the provided conditions.
+runtime <strong class="purple">must</strong> populate
+<a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::<code>entityIds</code> only with
+entities that satisfy all of the provided conditions.
 The runtime <strong class="purple">must</strong> populate the component data in the list structures in the
 same order as the entities in
 <a href="XrSpatialComponentDataQueryResultEXT.html">XrSpatialComponentDataQueryResultEXT</a>::<code>entityIds</code> i.e. the
@@ -334,7 +354,7 @@ International License</a>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

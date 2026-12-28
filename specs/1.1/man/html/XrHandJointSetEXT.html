@@ -80,23 +80,28 @@ when creating an <a href="XrHandTrackerEXT.html">XrHandTrackerEXT</a>.</p>
 <div class="sect1">
 <h2 id="_description">Description</h2>
 <div class="sectionbody">
-<div class="sidebarblock">
-<div class="content">
-<div class="title">Enumerant Descriptions</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>XR_HAND_JOINT_SET_DEFAULT_EXT</code> indicates that the created
-<a href="XrHandTrackerEXT.html">XrHandTrackerEXT</a> tracks the set of hand joints described by
-<a href="XrHandJointEXT.html">XrHandJointEXT</a> enum, i.e. the <a href="xrLocateHandJointsEXT.html">xrLocateHandJointsEXT</a> function
-returns an array of joint locations with the count of
-<a href="XR_HAND_JOINT_COUNT_EXT.html">XR_HAND_JOINT_COUNT_EXT</a> and can be indexed using
-<a href="XrHandJointEXT.html">XrHandJointEXT</a>.</p>
-</li>
-</ul>
-</div>
-</div>
-</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Enum</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>XR_HAND_JOINT_SET_DEFAULT_EXT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indicates that the created <a href="XrHandTrackerEXT.html">XrHandTrackerEXT</a> tracks the set of hand joints described by <a href="XrHandJointEXT.html">XrHandJointEXT</a> enum, i.e. the <a href="xrLocateHandJointsEXT.html">xrLocateHandJointsEXT</a> function returns an array of joint locations with the count of <a href="XR_HAND_JOINT_COUNT_EXT.html">XR_HAND_JOINT_COUNT_EXT</a> and <strong class="purple">can</strong> be indexed using <a href="XrHandJointEXT.html">XrHandJointEXT</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>XR_HAND_JOINT_SET_HAND_WITH_FOREARM_ULTRALEAP</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The same as <code>XR_HAND_JOINT_SET_DEFAULT_EXT</code>, plus a joint representing the user&#8217;s elbow, <code>XR_HAND_FOREARM_JOINT_ELBOW_ULTRALEAP</code>.  (Added by the <code><a href="XR_ULTRALEAP_hand_tracking_forearm.html">XR_ULTRALEAP_hand_tracking_forearm</a></code> extension)</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <div class="sect1">
@@ -135,7 +140,7 @@ International License</a>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

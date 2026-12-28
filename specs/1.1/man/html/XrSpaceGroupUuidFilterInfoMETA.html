@@ -108,9 +108,27 @@ application wants to query for spaces shared within.</p>
 introduced in the <code><a href="XR_FB_spatial_entity_query.html">XR_FB_spatial_entity_query</a></code> extension.</p>
 </div>
 <div class="paragraph">
-<p>To query spaces shared with a group, the application <strong class="purple">can</strong> include the
-<a href="XrSpaceGroupUuidFilterInfoMETA.html">XrSpaceGroupUuidFilterInfoMETA</a> filter in the query filters when
-calling <a href="xrQuerySpacesFB.html">xrQuerySpacesFB</a>.</p>
+<p><a href="XrSpaceGroupUuidFilterInfoMETA.html">XrSpaceGroupUuidFilterInfoMETA</a> implements the
+<a href="XrSpaceFilterInfoBaseHeaderFB.html">XrSpaceFilterInfoBaseHeaderFB</a> base type.
+Where a valid structure based on <a href="XrSpaceFilterInfoBaseHeaderFB.html">XrSpaceFilterInfoBaseHeaderFB</a> is to
+be passed, such as <a href="XrSpaceQueryInfoFB.html">XrSpaceQueryInfoFB</a>::<code>filter</code> or
+<a href="XrSpaceQueryInfoFB.html">XrSpaceQueryInfoFB</a>::<code>excludeFilter</code>, a valid
+<a href="XrSpaceGroupUuidFilterInfoMETA.html">XrSpaceGroupUuidFilterInfoMETA</a> structure <strong class="purple">can</strong> be passed.</p>
+</div>
+<div class="paragraph">
+<p>To query spaces shared with a group, the application <strong class="purple">can</strong> pass an
+<a href="XrSpaceGroupUuidFilterInfoMETA.html">XrSpaceGroupUuidFilterInfoMETA</a> structure as
+<a href="XrSpaceQueryInfoFB.html">XrSpaceQueryInfoFB</a>::<code>filter</code> when calling <a href="xrQuerySpacesFB.html">xrQuerySpacesFB</a>.</p>
+</div>
+<div class="paragraph">
+<p>To query only specific spaces shared with a group, the application <strong class="purple">can</strong> pass
+an <a href="XrSpaceUuidFilterInfoFB.html">XrSpaceUuidFilterInfoFB</a> structure and an
+<a href="XrSpaceGroupUuidFilterInfoMETA.html">XrSpaceGroupUuidFilterInfoMETA</a> structure as
+<a href="XrSpaceQueryInfoFB.html">XrSpaceQueryInfoFB</a>::<code>filter</code>, with either structure in the
+<code>next</code> chain of the other.
+The runtime <strong class="purple">must</strong> then include in the results only spaces that are shared
+with the group identified by <code>groupUuid</code> and whose UUID is listed in
+<a href="XrSpaceUuidFilterInfoFB.html">XrSpaceUuidFilterInfoFB</a>::<code>uuids</code>.</p>
 </div>
 <div class="paragraph">
 <p>If <a href="XrSpaceGroupUuidFilterInfoMETA.html">XrSpaceGroupUuidFilterInfoMETA</a> is passed into <a href="xrQuerySpacesFB.html">xrQuerySpacesFB</a>
@@ -130,7 +148,7 @@ and the group UUID is not found by the runtime, the runtime <strong class="purpl
 <p><a id="VUID-XrSpaceGroupUuidFilterInfoMETA-type-type" href="#VUID-XrSpaceGroupUuidFilterInfoMETA-type-type"></a> <code>type</code> <strong class="purple">must</strong> be <code>XR_TYPE_SPACE_GROUP_UUID_FILTER_INFO_META</code></p>
 </li>
 <li>
-<p><a id="VUID-XrSpaceGroupUuidFilterInfoMETA-next-next" href="#VUID-XrSpaceGroupUuidFilterInfoMETA-next-next"></a> <code>next</code> <strong class="purple">must</strong> be <code>NULL</code> or a valid pointer to the <a href="../../html/xrspec.html#valid-usage-for-structure-pointer-chains">next structure in a structure chain</a></p>
+<p><a id="VUID-XrSpaceGroupUuidFilterInfoMETA-next-next" href="#VUID-XrSpaceGroupUuidFilterInfoMETA-next-next"></a> <code>next</code> <strong class="purple">must</strong> be <code>NULL</code> or a valid pointer to the <a href="../../html/xrspec.html#valid-usage-for-structure-pointer-chains">next structure in a structure chain</a>. See also: <a href="XrSpaceUuidFilterInfoFB.html">XrSpaceUuidFilterInfoFB</a></p>
 </li>
 </ul>
 </div>
@@ -174,7 +192,7 @@ International License</a>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

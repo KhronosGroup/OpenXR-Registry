@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>XrCubemapLightingDataANDROID(3)</title>
+<link rel="stylesheet" href="css/khronos.css">
+<link rel="stylesheet" href="css/rouge-github.css">
+<style>
+/* Khronos overrides for Rouge 'github' theme for accessibility */
+/* Basically everything is overridden, but it is unclear how to add a new Rouge theme */
+/* Codelike overrides */
+pre.rouge .cm, pre.rouge .cp, pre.rouge .c1, pre.rouge .cs,
+pre.rouge .c, pre.rouge .ch, pre.rouge .cd, pre.rouge .cpf,
+pre.rouge .gh, pre.rouge .bp {
+  color: #5f5f5f;
+}
+/* Numberlike overrides */
+pre.rouge .mf, pre.rouge .mh, pre.rouge .il, pre.rouge .mi,
+pre.rouge .mo, pre.rouge .m, pre.rouge .mb, pre.rouge .mx {
+  color: #007979;
+}
+/* Namelike overrides */
+pre.rouge .ne, pre.rouge .nf, pre.rouge .fm, pre.rouge .nl {
+  color: #5f0000;
+}
+/* Other things ANDI warns about - unsure of their purposes */
+pre.rouge .go, pre.rouge .gu {
+  color: #727272;
+}
+pre.rouge .s {
+  color: #d70b3e;
+}
+pre.rouge .sr {
+  color: #008512;
+}
+pre.rouge .na, pre.rouge .nb {
+  color: #007979;
+}
+pre.rouge .no, pre.rouge .vc, pre.rouge .vg, pre.rouge .vi,
+pre.rouge .nv, pre.rouge .vm {
+  color: #007f7f;
+}
+pre.rouge .w {
+  color: #727272;
+}
+</style>
+</head>
+<body class="manpage">
+<div id="header">
+<h1>XrCubemapLightingDataANDROID(3) Manual Page</h1>
+<h2 id="_name">Name</h2>
+<div class="sectionbody">
+<p>XrCubemapLightingDataANDROID - Contains data about cubemap lighting</p>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="XrCubemapLightingDataANDROID">C Specification</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="c++"><span class="c1">// Provided by XR_ANDROID_light_estimation_cubemap</span>
+<span class="k">typedef</span> <span class="k">struct</span> <span class="nc">XrCubemapLightingDataANDROID</span> <span class="p">{</span>
+    <span class="n">XrStructureType</span>                <span class="n">type</span><span class="p">;</span>
+    <span class="kt">void</span><span class="o">*</span>                          <span class="n">next</span><span class="p">;</span>
+    <span class="n">XrLightEstimateStateANDROID</span>    <span class="n">state</span><span class="p">;</span>
+    <span class="kt">uint32_t</span>                       <span class="n">imageBufferSize</span><span class="p">;</span>
+    <span class="kt">uint8_t</span><span class="o">*</span>                       <span class="n">imageBufferRight</span><span class="p">;</span>
+    <span class="kt">uint8_t</span><span class="o">*</span>                       <span class="n">imageBufferLeft</span><span class="p">;</span>
+    <span class="kt">uint8_t</span><span class="o">*</span>                       <span class="n">imageBufferTop</span><span class="p">;</span>
+    <span class="kt">uint8_t</span><span class="o">*</span>                       <span class="n">imageBufferBottom</span><span class="p">;</span>
+    <span class="kt">uint8_t</span><span class="o">*</span>                       <span class="n">imageBufferFront</span><span class="p">;</span>
+    <span class="kt">uint8_t</span><span class="o">*</span>                       <span class="n">imageBufferBack</span><span class="p">;</span>
+    <span class="n">XrQuaternionf</span>                  <span class="n">rotation</span><span class="p">;</span>
+    <span class="n">XrTime</span>                         <span class="n">centerExposureTime</span><span class="p">;</span>
+<span class="p">}</span> <span class="n">XrCubemapLightingDataANDROID</span><span class="p">;</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_members">Members</h2>
+<div class="sectionbody">
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Member Descriptions</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>type</code> is the <a href="XrStructureType.html">XrStructureType</a> of this structure.</p>
+</li>
+<li>
+<p><code>next</code> is <code>NULL</code> or a pointer to the next structure in a structure
+chain.
+For more details about the structure chain, see the structure being
+extended (<a href="XrLightEstimateANDROID.html">XrLightEstimateANDROID</a>).</p>
+</li>
+<li>
+<p><code>state</code> is the <a href="XrLightEstimateStateANDROID.html">XrLightEstimateStateANDROID</a> representing the
+state of the light estimate.</p>
+</li>
+<li>
+<p><code>imageBufferSize</code> is a <code>uint32_t</code> indicating the byte size of each
+face image buffer in the cubemap.</p>
+</li>
+<li>
+<p><code>imageBufferRight</code> is a <code>uint8_t</code> buffer to populate with the right
+face image of the cubemap.</p>
+</li>
+<li>
+<p><code>imageBufferLeft</code> is a <code>uint8_t</code> buffer to populate with the left
+face image of the cubemap.</p>
+</li>
+<li>
+<p><code>imageBufferTop</code> is a <code>uint8_t</code> buffer to populate with the top
+face image of the cubemap.</p>
+</li>
+<li>
+<p><code>imageBufferBottom</code> is a <code>uint8_t</code> buffer to populate with the
+bottom face image of the cubemap.</p>
+</li>
+<li>
+<p><code>imageBufferFront</code> is a <code>uint8_t</code> buffer to populate with the front
+face image of the cubemap.</p>
+</li>
+<li>
+<p><code>imageBufferBack</code> is a <code>uint8_t</code> buffer to populate with the back
+face image of the cubemap.</p>
+</li>
+<li>
+<p><code>rotation</code> is an <a href="XrQuaternionf.html">XrQuaternionf</a> populated by the runtime to
+indicate the rotation of the cubemap.</p>
+</li>
+<li>
+<p><code>centerExposureTime</code> is an <a href="XrTime.html">XrTime</a> populated by the runtime to
+indicate the time the cubemap was captured.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_description">Description</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This structure <strong class="purple">can</strong> be chained to the <a href="XrLightEstimateANDROID.html">XrLightEstimateANDROID</a>.
+The runtime <strong class="purple">must</strong> only populate this structure in
+<a href="xrGetLightEstimateANDROID.html">xrGetLightEstimateANDROID</a> if the
+<a href="XrCubemapLightEstimatorCreateInfoANDROID.html">XrCubemapLightEstimatorCreateInfoANDROID</a> was used to create the light
+estimator handle.
+The application <strong class="purple">must</strong> allocate the appropriate amount of memory for the
+image buffers which is dependent on the values set in
+<a href="XrCubemapLightEstimatorCreateInfoANDROID.html">XrCubemapLightEstimatorCreateInfoANDROID</a>::<code>cubemapResolution</code> and
+<a href="XrCubemapLightEstimatorCreateInfoANDROID.html">XrCubemapLightEstimatorCreateInfoANDROID</a>::<code>colorFormat</code> when
+creating the light estimator handle.
+The application <strong class="purple">must</strong> set
+<a href="XrCubemapLightingDataANDROID.html">XrCubemapLightingDataANDROID</a>::<code>imageBufferSize</code> to the capacity of
+each face image buffer in bytes.
+If the application is not using cubemap light estimation or if
+<a href="XrCubemapLightingDataANDROID.html">XrCubemapLightingDataANDROID</a>::<code>imageBufferSize</code> is not large
+enough for the runtime to populate the image buffers, the runtime <strong class="purple">must</strong> set
+<a href="XrCubemapLightingDataANDROID.html">XrCubemapLightingDataANDROID</a>::<code>state</code> to
+<code>XR_LIGHT_ESTIMATE_STATE_INVALID_ANDROID</code>.</p>
+</div>
+<div class="paragraph">
+<p>If the application set
+<a href="XrCubemapLightEstimatorCreateInfoANDROID.html">XrCubemapLightEstimatorCreateInfoANDROID</a>::<code>reproject</code> to
+<code>XR_TRUE</code> when creating the light estimator handle, the runtime <strong class="purple">must</strong>
+set <a href="XrCubemapLightingDataANDROID.html">XrCubemapLightingDataANDROID</a>::<code>rotation</code> to the identity
+rotation and ensure the internal rotated cubemap is reprojected onto the
+faces of an identity cubemap in the application base space.</p>
+</div>
+<div class="paragraph">
+<p>The layout of the lighting cubemap is the same as the OpenGL cubemap layout,
+as shown in the <a href="https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#fig-ANDROID_light_estimation-cubemap-layout" target="_blank" rel="noopener">following
+image</a>.</p>
+</div>
+<div id="fig-ANDROID_light_estimation-cubemap-layout" class="imageblock text-center">
+<div class="content">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 860" role="img" aria-label="OpenGL Cubemap Layout Diagram with white background and black foreground" width="600">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <!-- Solid White Background -->
+  <rect x="0" y="0" width="880" height="860" fill="#ffffff" />
+
+  <!-- ================= ROW 1: FRONT, RIGHT, TOP ================= -->
+
+  <!-- 1. FRONT FACE (-z) -->
+  <g transform="translate(35, 30)">
+    <!-- Outer U and V arrows -->
+    <polyline points="234,115 234,8 125,8" fill="none" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="112" y="13" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">U</text>
+    <text x="234" y="132" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">V</text>
+
+    <!-- 220x220 Square Face Box -->
+    <rect x="0" y="20" width="220" height="220" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+
+    <!-- Start / End Boxes -->
+    <rect x="184" y="20" width="36" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="202" y="34" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">Start</text>
+    <rect x="0" y="220" width="32" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="16" y="234" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">End</text>
+
+    <!-- Title -->
+    <text x="110" y="95" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Front</text>
+    <text x="110" y="118" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Face</text>
+
+    <!-- Inner Crosshair -->
+    <line x1="72" y1="180" x2="148" y2="180" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <line x1="110" y1="142" x2="110" y2="218" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="64" y="184" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">-x</text>
+    <text x="156" y="184" font-family="sans-serif" font-size="13" text-anchor="start" fill="#000000">+x</text>
+    <text x="110" y="133" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">+y</text>
+    <text x="110" y="233" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">-y</text>
+  </g>
+
+  <!-- 2. RIGHT FACE (+x) -->
+  <g transform="translate(325, 30)">
+    <polyline points="234,115 234,8 125,8" fill="none" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="112" y="13" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">U</text>
+    <text x="234" y="132" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">V</text>
+
+    <rect x="0" y="20" width="220" height="220" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+
+    <rect x="184" y="20" width="36" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="202" y="34" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">Start</text>
+    <rect x="0" y="220" width="32" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="16" y="234" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">End</text>
+
+    <text x="110" y="95" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Right</text>
+    <text x="110" y="118" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Face</text>
+
+    <line x1="72" y1="180" x2="148" y2="180" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <line x1="110" y1="142" x2="110" y2="218" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="64" y="184" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">-z</text>
+    <text x="156" y="184" font-family="sans-serif" font-size="13" text-anchor="start" fill="#000000">+z</text>
+    <text x="110" y="133" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">+y</text>
+    <text x="110" y="233" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">-y</text>
+  </g>
+
+  <!-- 3. TOP FACE (+y) [FIXED: +x Left, -x Right] -->
+  <g transform="translate(615, 30)">
+    <polyline points="234,115 234,8 125,8" fill="none" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="112" y="13" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">U</text>
+    <text x="234" y="132" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">V</text>
+
+    <rect x="0" y="20" width="220" height="220" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+
+    <rect x="184" y="20" width="36" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="202" y="34" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">Start</text>
+    <rect x="0" y="220" width="32" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="16" y="234" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">End</text>
+
+    <text x="110" y="95" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Top</text>
+    <text x="110" y="118" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Face</text>
+
+    <line x1="72" y1="180" x2="148" y2="180" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <line x1="110" y1="142" x2="110" y2="218" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="64" y="184" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">+x</text>
+    <text x="156" y="184" font-family="sans-serif" font-size="13" text-anchor="start" fill="#000000">-x</text>
+    <text x="110" y="133" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">-z</text>
+    <text x="110" y="233" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">+z</text>
+  </g>
+
+  <!-- ================= ROW 2: BACK, LEFT, BOTTOM ================= -->
+
+  <!-- 4. BACK FACE (+z) -->
+  <g transform="translate(35, 315)">
+    <polyline points="234,115 234,8 125,8" fill="none" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="112" y="13" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">U</text>
+    <text x="234" y="132" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">V</text>
+
+    <rect x="0" y="20" width="220" height="220" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+
+    <rect x="184" y="20" width="36" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="202" y="34" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">Start</text>
+    <rect x="0" y="220" width="32" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="16" y="234" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">End</text>
+
+    <text x="110" y="95" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Back</text>
+    <text x="110" y="118" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Face</text>
+
+    <line x1="72" y1="180" x2="148" y2="180" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <line x1="110" y1="142" x2="110" y2="218" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="64" y="184" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">+x</text>
+    <text x="156" y="184" font-family="sans-serif" font-size="13" text-anchor="start" fill="#000000">-x</text>
+    <text x="110" y="133" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">+y</text>
+    <text x="110" y="233" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">-y</text>
+  </g>
+
+  <!-- 5. LEFT FACE (-x) -->
+  <g transform="translate(325, 315)">
+    <polyline points="234,115 234,8 125,8" fill="none" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="112" y="13" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">U</text>
+    <text x="234" y="132" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">V</text>
+
+    <rect x="0" y="20" width="220" height="220" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+
+    <rect x="184" y="20" width="36" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="202" y="34" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">Start</text>
+    <rect x="0" y="220" width="32" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="16" y="234" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">End</text>
+
+    <text x="110" y="95" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Left</text>
+    <text x="110" y="118" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Face</text>
+
+    <line x1="72" y1="180" x2="148" y2="180" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <line x1="110" y1="142" x2="110" y2="218" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="64" y="184" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">+z</text>
+    <text x="156" y="184" font-family="sans-serif" font-size="13" text-anchor="start" fill="#000000">-z</text>
+    <text x="110" y="133" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">+y</text>
+    <text x="110" y="233" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">-y</text>
+  </g>
+
+  <!-- 6. BOTTOM FACE (-y) [FIXED: +x Left, -x Right] -->
+  <g transform="translate(615, 315)">
+    <polyline points="234,115 234,8 125,8" fill="none" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="112" y="13" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">U</text>
+    <text x="234" y="132" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">V</text>
+
+    <rect x="0" y="20" width="220" height="220" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+
+    <rect x="184" y="20" width="36" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="202" y="34" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">Start</text>
+    <rect x="0" y="220" width="32" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="16" y="234" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#000000">End</text>
+
+    <text x="110" y="95" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Bottom</text>
+    <text x="110" y="118" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#000000">Face</text>
+
+    <line x1="72" y1="180" x2="148" y2="180" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <line x1="110" y1="142" x2="110" y2="218" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="64" y="184" font-family="sans-serif" font-size="13" text-anchor="end" fill="#000000">+x</text>
+    <text x="156" y="184" font-family="sans-serif" font-size="13" text-anchor="start" fill="#000000">-x</text>
+    <text x="110" y="133" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">+z</text>
+    <text x="110" y="233" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#000000">-z</text>
+  </g>
+
+  <!-- ================= BOTTOM SECTION: 3D GIZMO & ISOMETRIC CUBE ================= -->
+
+  <!-- 3D Axis Gizmo -->
+  <g transform="translate(320, 715)">
+    <!-- +y / -y vertical -->
+    <line x1="0" y1="68" x2="0" y2="-68" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="0" y="-76" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#000000">+y</text>
+    <text x="0" y="84" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#000000">-y</text>
+
+    <!-- -x (up-left) / +x (down-right) -->
+    <line x1="-58" y1="-20" x2="58" y2="20" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="-66" y="-22" font-family="sans-serif" font-size="14" text-anchor="end" fill="#000000">-x</text>
+    <text x="66" y="26" font-family="sans-serif" font-size="14" text-anchor="start" fill="#000000">+x</text>
+
+    <!-- +z (down-left) / -z (up-right) -->
+    <line x1="-46" y1="34" x2="46" y2="-34" stroke="#000000" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+    <text x="-52" y="46" font-family="sans-serif" font-size="14" text-anchor="end" fill="#000000">+z</text>
+    <text x="52" y="-36" font-family="sans-serif" font-size="14" text-anchor="start" fill="#000000">-z</text>
+  </g>
+
+  <!-- 3D Isometric Cube -->
+  <g transform="translate(535, 715)">
+    <!-- Top Diamond -->
+    <polygon points="0,-105 100,-62 0,-18 -100,-62" fill="#ffffff" stroke="#000000" stroke-width="5" stroke-linejoin="round" />
+    <!-- Left Face (Back Face, +z) -->
+    <polygon points="-100,-62 0,-18 0,108 -100,64" fill="#ffffff" stroke="#000000" stroke-width="5" stroke-linejoin="round" />
+    <!-- Right Face (Right Face, +x) -->
+    <polygon points="0,-18 100,-62 100,64 0,108" fill="#ffffff" stroke="#000000" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Cube Face Labels -->
+    <text x="0" y="-66" font-family="sans-serif" font-size="14" text-anchor="middle" transform="rotate(-24, 0, -66)" fill="#000000">Top</text>
+    <text x="0" y="-50" font-family="sans-serif" font-size="14" text-anchor="middle" transform="rotate(-24, 0, -50)" fill="#000000">Face</text>
+
+    <text x="-50" y="20" font-family="sans-serif" font-size="14" text-anchor="middle" transform="skewY(24)" fill="#000000">Back</text>
+    <text x="-50" y="36" font-family="sans-serif" font-size="14" text-anchor="middle" transform="skewY(24)" fill="#000000">Face</text>
+
+    <text x="50" y="20" font-family="sans-serif" font-size="14" text-anchor="middle" transform="skewY(-24)" fill="#000000">Right</text>
+    <text x="50" y="36" font-family="sans-serif" font-size="14" text-anchor="middle" transform="skewY(-24)" fill="#000000">Face</text>
+  </g>
+</svg>
+</div>
+<div class="title">Figure 1. Cubemap layout.</div>
+</div>
+<div class="paragraph">
+<p>In OpenGL, it is specified that U is right and V is down, but that is when
+looking at the outer face of the cubemap.
+In the diagram above, the inner faces of the cubemap are shown, so that is
+why U is left and V is down because it is essentially a mirror image.</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Valid Usage (Implicit)</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-extension-notenabled" href="#VUID-XrCubemapLightingDataANDROID-extension-notenabled"></a> The <code><a href="XR_ANDROID_light_estimation_cubemap.html">XR_ANDROID_light_estimation_cubemap</a></code> extension <strong class="purple">must</strong> be enabled prior to using <a href="XrCubemapLightingDataANDROID.html">XrCubemapLightingDataANDROID</a></p>
+</li>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-type-type" href="#VUID-XrCubemapLightingDataANDROID-type-type"></a> <code>type</code> <strong class="purple">must</strong> be <code>XR_TYPE_CUBEMAP_LIGHTING_DATA_ANDROID</code></p>
+</li>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-next-next" href="#VUID-XrCubemapLightingDataANDROID-next-next"></a> <code>next</code> <strong class="purple">must</strong> be <code>NULL</code> or a valid pointer to the <a href="../../html/xrspec.html#valid-usage-for-structure-pointer-chains">next structure in a structure chain</a></p>
+</li>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-state-parameter" href="#VUID-XrCubemapLightingDataANDROID-state-parameter"></a> <code>state</code> <strong class="purple">must</strong> be a valid <a href="XrLightEstimateStateANDROID.html">XrLightEstimateStateANDROID</a> value</p>
+</li>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-imageBufferRight-parameter" href="#VUID-XrCubemapLightingDataANDROID-imageBufferRight-parameter"></a> <code>imageBufferRight</code> <strong class="purple">must</strong> be a pointer to an array of <code>imageBufferSize</code> <code>uint8_t</code> values</p>
+</li>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-imageBufferLeft-parameter" href="#VUID-XrCubemapLightingDataANDROID-imageBufferLeft-parameter"></a> <code>imageBufferLeft</code> <strong class="purple">must</strong> be a pointer to an array of <code>imageBufferSize</code> <code>uint8_t</code> values</p>
+</li>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-imageBufferTop-parameter" href="#VUID-XrCubemapLightingDataANDROID-imageBufferTop-parameter"></a> <code>imageBufferTop</code> <strong class="purple">must</strong> be a pointer to an array of <code>imageBufferSize</code> <code>uint8_t</code> values</p>
+</li>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-imageBufferBottom-parameter" href="#VUID-XrCubemapLightingDataANDROID-imageBufferBottom-parameter"></a> <code>imageBufferBottom</code> <strong class="purple">must</strong> be a pointer to an array of <code>imageBufferSize</code> <code>uint8_t</code> values</p>
+</li>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-imageBufferFront-parameter" href="#VUID-XrCubemapLightingDataANDROID-imageBufferFront-parameter"></a> <code>imageBufferFront</code> <strong class="purple">must</strong> be a pointer to an array of <code>imageBufferSize</code> <code>uint8_t</code> values</p>
+</li>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-imageBufferBack-parameter" href="#VUID-XrCubemapLightingDataANDROID-imageBufferBack-parameter"></a> <code>imageBufferBack</code> <strong class="purple">must</strong> be a pointer to an array of <code>imageBufferSize</code> <code>uint8_t</code> values</p>
+</li>
+<li>
+<p><a id="VUID-XrCubemapLightingDataANDROID-imageBufferSize-arraylength" href="#VUID-XrCubemapLightingDataANDROID-imageBufferSize-arraylength"></a> The <code>imageBufferSize</code> parameter <strong class="purple">must</strong> be greater than <code>0</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_see_also">See Also</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="XR_ANDROID_light_estimation_cubemap.html">XR_ANDROID_light_estimation_cubemap</a>, <a href="XrAmbientLightANDROID.html">XrAmbientLightANDROID</a>, <a href="XrDirectionalLightANDROID.html">XrDirectionalLightANDROID</a>, <a href="XrLightEstimateStateANDROID.html">XrLightEstimateStateANDROID</a>, <a href="XrQuaternionf.html">XrQuaternionf</a>, <a href="XrSphericalHarmonicsANDROID.html">XrSphericalHarmonicsANDROID</a>, <a href="XrStructureType.html">XrStructureType</a>, <a href="XrTime.html">XrTime</a>, <a href="xrGetLightEstimateANDROID.html">xrGetLightEstimateANDROID</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_document_notes">Document Notes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For more information, see the <a href="https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XrCubemapLightingDataANDROID" target="_blank" rel="noopener">OpenXR Specification</a></p>
+</div>
+<div class="paragraph">
+<p>This page is extracted from the OpenXR Specification.
+Fixes and changes should be made to the Specification, not directly.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_copyright">Copyright</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Copyright 2014-2026 The Khronos Group Inc.</p>
+</div>
+<div class="paragraph">
+<p>This work is licensed under a
+<a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0
+International License</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 1.1.67<br>
+</div>
+</div>
+</body>
+</html>

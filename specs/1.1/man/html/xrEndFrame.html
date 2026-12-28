@@ -160,8 +160,8 @@ swapchain that has no released swapchain image.</p>
 <div class="paragraph">
 <p><code>XR_ERROR_LAYER_LIMIT_EXCEEDED</code> <strong class="purple">must</strong> be returned if
 <a href="XrFrameEndInfo.html">XrFrameEndInfo</a>::<code>layerCount</code> exceeds
-<a href="XrSystemGraphicsProperties.html">XrSystemGraphicsProperties</a>::maxLayerCount or if the runtime is unable
-to composite the specified layers due to resource constraints.</p>
+<a href="XrSystemGraphicsProperties.html">XrSystemGraphicsProperties</a>::<code>maxLayerCount</code> or if the runtime is
+unable to composite the specified layers due to resource constraints.</p>
 </div>
 <div class="paragraph">
 <p><code>XR_ERROR_SWAPCHAIN_RECT_INVALID</code> <strong class="purple">must</strong> be returned if
@@ -286,6 +286,9 @@ implementations.</p>
 <p><code>XR_ERROR_VALIDATION_FAILURE</code></p>
 </li>
 <li>
+<p><code>XR_ERROR_FEATURE_UNSUPPORTED</code> (if <code><a href="XR_ANDROID_global_passthrough_dimming.html">XR_ANDROID_global_passthrough_dimming</a></code> is enabled)</p>
+</li>
+<li>
 <p><code>XR_ERROR_SPATIAL_CONTAINER_DUPLICATE_EXT</code> (if <code><a href="XR_EXT_spatial_container_self_rendering.html">XR_EXT_spatial_container_self_rendering</a></code> is enabled)</p>
 </li>
 <li>
@@ -339,7 +342,7 @@ International License</a>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

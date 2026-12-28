@@ -113,7 +113,11 @@ request a bounds mode of
 show a spatial container.</p>
 </div>
 <div class="paragraph">
-<p>Runtimes <strong class="purple">must</strong> return <code>XR_ERROR_VALIDATION_FAILURE</code> if any dimension of
+<p>Runtimes <strong class="purple">must</strong> return <code>XR_ERROR_VALIDATION_FAILURE</code> if
+<a href="XrSpatialContainerCreateInfoEXT.html">XrSpatialContainerCreateInfoEXT</a>::<code>graphicsPresentation</code> is not
+supported on <code>session</code> and therefore not returned from
+<a href="xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT.html">xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT</a>.
+Runtimes <strong class="purple">must</strong> return <code>XR_ERROR_VALIDATION_FAILURE</code> if any dimension of
 <a href="XrSpatialContainerCreateInfoEXT.html">XrSpatialContainerCreateInfoEXT</a>::<code>suggestedBounds</code> is negative,
 infinite, or not a number.
 Runtimes <strong class="purple">must</strong> return <code>XR_ERROR_LIMIT_REACHED</code> if an app attempts to
@@ -238,7 +242,7 @@ International License</a>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

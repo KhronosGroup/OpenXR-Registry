@@ -101,9 +101,9 @@ this flag is unset.</p>
 field&#8217;s <code>position</code> field contains valid data.
 When a space location loses tracking, runtimes <strong class="purple">should</strong> continue to provide
 valid but untracked <code>position</code> values that are inferred or last-known,
-so long as it&#8217;s still meaningful for the application to use that position,
-clearing <code>XR_SPACE_LOCATION_POSITION_TRACKED_BIT</code> until positional
-tracking is recovered.
+so long as it is still meaningful for the application to use that
+position, clearing <code>XR_SPACE_LOCATION_POSITION_TRACKED_BIT</code> until
+positional tracking is recovered.
 Applications <strong class="purple">must</strong> not read the <code>pose</code> field&#8217;s <code>position</code> if this
 flag is unset.</p>
 </li>
@@ -117,7 +117,7 @@ this bit <strong class="purple">should</strong> remain set when
 For a space location tracking an object whose orientation is no longer
 known during tracking loss (e.g. an observed QR code), runtimes <strong class="purple">should</strong>
 continue to provide valid but untracked <code>orientation</code> values, so long
-as it&#8217;s still meaningful for the application to use that orientation.</p>
+as it is still meaningful for the application to use that orientation.</p>
 </li>
 <li>
 <p><code>XR_SPACE_LOCATION_POSITION_TRACKED_BIT</code> indicates that the <code>pose</code>
@@ -125,8 +125,8 @@ field&#8217;s <code>position</code> field represents an actively tracked positio
 When a space location loses tracking, runtimes <strong class="purple">should</strong> continue to provide
 valid but untracked <code>position</code> values that are inferred or last-known,
 e.g. based on neck model updates, inertial dead reckoning, or a last-known
-position, so long as it&#8217;s still meaningful for the application to use that
-position.</p>
+position, so long as it is still meaningful for the application to use
+that position.</p>
 </li>
 </ul>
 </div>
@@ -170,7 +170,7 @@ International License</a>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>

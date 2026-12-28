@@ -386,8 +386,8 @@ li > p > a[id^="VUID-"].link:hover { color: black; }
 <h1>OpenXR™ Documentation and Extensions: Procedures and Conventions</h1>
 <div class="details">
 <span id="author" class="author">Rylie Pavlik, Kaye Mason, Jon Leech, Tobias Hector</span><br>
-<span id="revnumber">version 1.1.65</span>
-<br><span id="revremark">from git ref release-1.1.65</span>
+<span id="revnumber">version 1.1.67</span>
+<br><span id="revremark">from git ref release-1.1.67</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -688,8 +688,8 @@ changes.</p>
 <div class="paragraph">
 <p>OpenXR Documentation is primarily written in Asciidoc, a form of text markup
 language.
-Specifically we&#8217;re using the version of Asciidoc that is actively maintained
-by asciidoctor, which is documented on its website at
+Specifically we are using the version of Asciidoc that is actively
+maintained by asciidoctor, which is documented on its website at
 <a href="http://www.asciidoctor.org/" class="bare">http://www.asciidoctor.org/</a>.</p>
 </div>
 <div class="paragraph">
@@ -1288,7 +1288,7 @@ given type, then use an array of pointers to <code>BaseHeader</code>.
 <p>But, if you only need at most one of each type, use the <code>next</code> chain.</p>
 </li>
 <li>
-<p>If it doesn&#8217;t make sense without something chained into the <code>next</code> chain,
+<p>If it does not make sense without something chained into the <code>next</code> chain,
 that is a weak indication toward <code>BaseHeader</code>.
 It is weak because a lot of times we just put an empty struct in there and
 say, this is for extension.
@@ -1443,7 +1443,7 @@ was.</p>
 <div class="content">
 <pre class="highlight"><code class="language-c++" data-lang="c++">// Provided by XR_VERSION_1_0
 // OpenXR current version number.
-#define XR_CURRENT_API_VERSION XR_MAKE_VERSION(1, 1, 65)</code></pre>
+#define XR_CURRENT_API_VERSION XR_MAKE_VERSION(1, 1, 67)</code></pre>
 </div>
 </div>
 </div>
@@ -2604,8 +2604,8 @@ When making your change, please follow the layout spacing in the actual
 change.
 Notice how the pending extension is now the last extension in the file and
 <code>supported</code> is set to "disabled".
-The latter detail ensures the extension isn&#8217;t used by any of the tools which
-use the <code>xr.xml</code> as a source.</p>
+The latter detail ensures the extension is not used by any of the tools
+which use the <code>xr.xml</code> as a source.</p>
 </div>
 </div>
 </div>
@@ -4279,10 +4279,6 @@ The normative terminology macros are defined in the following table:</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong class="purple">may</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">may&#x3a; not</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong class="purple">may</strong> not</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">must&#x3a;</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong class="purple">must</strong></p></td>
 </tr>
@@ -4326,10 +4322,6 @@ conformance, use the terms <em>may&#x3a;</em> or <em>optional&#x3a;</em> to desc
 <div class="paragraph">
 <p>If a described usage pattern by the application is allowed but not
 necessary, use the term <em>can&#x3a;</em> to describe it.</p>
-</div>
-<div class="paragraph">
-<p>If language flows more logically using the term "may not", use the term
-<em>may&#x3a; not</em> to describe it.</p>
 </div>
 </div>
 <div class="sect4">
@@ -4628,6 +4620,10 @@ spec.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">can&#8217;t</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">did not</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">didn&#8217;t</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">does not</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">doesn&#8217;t</p></td>
 </tr>
@@ -4640,6 +4636,10 @@ spec.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">hasn&#8217;t</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">have not</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">haven&#8217;t</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">is not</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">isn&#8217;t</p></td>
 </tr>
@@ -4648,12 +4648,20 @@ spec.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">it&#8217;s</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">should&#x3a; not</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">shouldn&#8217;t</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">that is</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">that&#8217;s</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">there is</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">there&#8217;s</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">you are</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">you&#8217;re</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">we are</p></td>
@@ -6583,6 +6591,10 @@ including interface include, ordering, and possible example code.</p>
 delimited lists of extension names, and add an element to permit
 extensions to extend the list of valid return codes for a function.</p>
 </li>
+<li>
+<p>2026-11-10 - Remove <code>may&#x3a; not</code> from the list of normative terminology
+macros to reflect standing working group practice.</p>
+</li>
 </ul>
 </div>
 </div>
@@ -6596,7 +6608,7 @@ extensions to extend the list of valid return codes for a function.</p>
 </div>
 <div id="footer" style="max-width: 100;">
 <div id="footer-text">
-Version 1.1.65<br>
+Version 1.1.67<br>
 </div>
 </div>
 </body>
